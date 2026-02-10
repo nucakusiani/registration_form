@@ -2,6 +2,7 @@ import sys
 from PyQt6.QtWidgets import(
     QWidget, QLineEdit, QPushButton, QVBoxLayout, QApplication, QLabel, QCheckBox
 )
+from pyqtcaptcha import Captcha, CaptchaDifficulty
 from PyQt6.QtCore import Qt
 #making a simple login form
 
@@ -26,8 +27,13 @@ class loginForm(QWidget):
         self.password = QLineEdit()
         self.password.setEchoMode(QLineEdit.EchoMode.Password)
         self.password.setPlaceholderText("enter password...")
-        self.captcha=QCheckBox("i'm not a robot")
-        
+        self.captcha = Captcha()
+        self.captcha.setDifficulty(CaptchaDifficulty.MEDIUM)
+        self.captcha.setFixedSize(130, 40)
+        self.submit_btn = QPushButton("Submit")
+       # self.submit_btn.clicked.connect(self.submit)
+
+
         mainLayout = QVBoxLayout()
         mainLayout.addWidget(self.mainText)
         mainLayout.addWidget(self.name)
@@ -36,7 +42,15 @@ class loginForm(QWidget):
         mainLayout.addWidget(self.mail)
         mainLayout.addWidget(self.password)
         mainLayout.addWidget(self.captcha, alignment=Qt.AlignmentFlag.AlignCenter)
+        mainLayout.addWidget(self.submit_btn)
         self.setLayout(mainLayout)
+    """def submit(self):
+        if self.captcha.isPassed():
+            print("Registration succesful!")
+        else:
+            print("Registration unnsuccesful")
+    """
+        
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
