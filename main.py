@@ -19,9 +19,18 @@ class loginForm(QWidget):
         self.name=QLineEdit()
         self.name.setPlaceholderText("enter your name...")
         self.surname = QLineEdit()
-        self.surname.setPlaceholderText("enter your username...")
+        self.surname.setPlaceholderText("enter your surname...")
         self.username = QLineEdit()
-        self.username.setPlaceholderText("enter username...")
+        self.username.setReadOnly(True)
+        self.username.hide()
+        self.username.setPlaceholderText("Generated username")
+
+        #self.username = QLineEdit()
+        #self.username.setPlaceholderText("enter username...")
+        """
+        roca momxmarebeli sheiyvans saxelsa da gvars, gamochndeba axali box romelshic avtomaturad ikneba 
+        momxmareblis saxeli da gvari
+        """
         self.mail = QLineEdit()
         self.mail.setPlaceholderText("enter gmail...")
         self.password = QLineEdit()
@@ -31,6 +40,7 @@ class loginForm(QWidget):
         self.captcha.setDifficulty(CaptchaDifficulty.MEDIUM)
         self.captcha.setFixedSize(130, 40)
         self.submit_btn = QPushButton("Submit")
+        
        # self.submit_btn.clicked.connect(self.submit)
 
 
@@ -44,13 +54,29 @@ class loginForm(QWidget):
         mainLayout.addWidget(self.captcha, alignment=Qt.AlignmentFlag.AlignCenter)
         mainLayout.addWidget(self.submit_btn)
         self.setLayout(mainLayout)
+
+        #aq vwer surnames sheqnas
+        self.name.textChanged.connect(self.generated_username)
+        self.surname.textChanged.connect(self.generated_username)
+
+    #aq vwer generated surnames funqcias
+    def generated_username(self):
+        name = self.name.text().strip().lower()
+        surname = self.surname.text().strip().lower()
+        if name and surname:
+            userName = name+"_"+surname
+            self.username.setText(userName)
+            self.username.show()
+        else:
+            self.username.clear()
+            self.username.hide()
     """def submit(self):
         if self.captcha.isPassed():
             print("Registration succesful!")
         else:
             print("Registration unnsuccesful")
     """
-        
+    
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
