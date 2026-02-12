@@ -1,9 +1,10 @@
 import sys
-from PyQt6.QtWidgets import(
+from PyQt5.QtWidgets import(
     QWidget, QLineEdit, QPushButton, QVBoxLayout, QApplication, QLabel, QCheckBox
 )
 from pyqtcaptcha import Captcha, CaptchaDifficulty
-from PyQt6.QtCore import Qt
+from PyQt5.QtCore import Qt
+from qtwidgets import PasswordEdit
 #making a simple login form
 
 class loginForm(QWidget):
@@ -33,14 +34,14 @@ class loginForm(QWidget):
         """
         self.mail = QLineEdit()
         self.mail.setPlaceholderText("enter gmail...")
-        self.password = QLineEdit()
-        self.password.setEchoMode(QLineEdit.EchoMode.Password)
-        self.password.setPlaceholderText("enter password...")
+        #self.password = QLineEdit()
+        #self.password.setEchoMode(QLineEdit.EchoMode.Password)
+        #self.password.setPlaceholderText("enter password...")
         self.captcha = Captcha()
         self.captcha.setDifficulty(CaptchaDifficulty.MEDIUM)
         self.captcha.setFixedSize(130, 40)
         self.submit_btn = QPushButton("Submit")
-        
+        self.password = PasswordEdit() 
        # self.submit_btn.clicked.connect(self.submit)
 
 
@@ -58,6 +59,8 @@ class loginForm(QWidget):
         #aq vwer surnames sheqnas
         self.name.textChanged.connect(self.generated_username)
         self.surname.textChanged.connect(self.generated_username)
+
+        #vqmis parolistvis klass
 
     #aq vwer generated surnames funqcias
     def generated_username(self):
